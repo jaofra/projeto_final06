@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Organização de Estoque — Devolução</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar" role="banner">
+    <img src="rabbit_enhanced_512px.png" alt="Logo BJV Tech" class="logo">
+    <h1 class="site-title">Organização de Estoque</h1>
+  </header>
+
+  <div class="page">
+    <nav class="sidebar" aria-label="Navegação">
+       <ul class="list-unstyled m-0">
+                    <li><a href="{{url_for('index')}}" class="menu-link" data-page="home">Menu</a></li>
+                    <br>
+                    <li><a href="{{url_for('organizacao')}}" class="menu-link" data-page="estoque">Estoque</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="devolucao">cadastro</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="emprestimo">ferramenta</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="usuarios">empréstimo</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="produtos">devolução</a></li>
+                </ul>
+    </nav>
+
+    <main class="main-area" role="main">
+      <section class="panel">
+        <h2>Devolução</h2>
+
+        <form class="form" autocomplete="off" novalidate>
+          <div class="fields">
+            <div class="field">
+              <label class="floating">Funcionario</label>
+              <input type="text" name="funcionario" />
+            </div>
+
+            <div class="field">
+              <label class="floating">Produto</label>
+              <input type="text" name="produto" />
+            </div>
+
+            <div class="field">
+              <label class="floating">Data da Devolução</label>
+              <input type="date" name="data_devolucao" />
+            </div>
+          </div>
+
+          <div class="actions">
+            <button type="submit" class="btn-primary">Devolução</button>
+          </div>
+        </form>
+      </section>
+    </main>
+  </div>
+</body>
+</html>

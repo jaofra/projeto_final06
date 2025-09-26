@@ -1,0 +1,135 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Organização de Estoque</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      display: flex;
+      height: 100vh;
+    }
+
+    /* Menu lateral */
+    .sidebar {
+      width: 200px;
+      background: #fff;
+      border-right: 1px solid #ccc;
+      padding: 20px;
+    }
+
+    .sidebar img {
+      display: block;
+      margin: 0 auto 20px;
+      max-width: 100px;
+    }
+
+    .sidebar ul {
+      list-style: none;
+      padding: 0;
+    }
+
+    .sidebar ul li {
+      margin: 15px 0;
+      cursor: pointer;
+    }
+
+    /* Conteúdo */
+    .content {
+      flex: 1;
+      padding: 20px;
+      text-align: center;
+    }
+
+    .content h1 {
+      margin-bottom: 20px;
+    }
+
+    .estoque {
+      background: #3bb7b0;
+      padding: 20px;
+      border-radius: 10px;
+      width: 1220px;
+      height: 1000px;
+    }
+
+    .estoque h2 {
+      color: black;
+      margin-bottom: 20px;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 50px;
+      justify-items: center;
+    }
+
+    .card {
+      background: #ddd;
+      padding: 15px;
+      border-radius: 8px;
+      width: 200px;
+      height: 125px;
+      text-align: center;
+
+    }
+  </style>
+</head>
+<body>
+  <!-- Menu lateral -->
+  <div class="sidebar">
+    <div class="logo-wrap position-absolute start-0 ms-3">
+        <svg class="logo-sm" width="120" height="120" viewBox="0 0 512 512" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+            <!-- Fundo arredondado -->
+            <rect width="100%" height="100%" rx="20" fill="white"/>
+            <!-- Logo do coelho -->
+            <image href="../static/rabbit_enhanced_512px.png"
+                   x="60" y="40" width="400" height="400"
+                   preserveAspectRatio="xMidYMid meet"/>
+        </svg>
+    </div>
+     <ul class="list-unstyled m-0">
+                    <li><a href="{{url_for('index')}}" class="menu-link" data-page="home">Menu</a></li>
+                    <br>
+                    <li><a href="{{url_for('organizacao')}}" class="menu-link" data-page="estoque">Estoque</a></li>
+                    <br>
+                    <li><a href="{{url_for('cadastro')}}" class="menu-link" data-page="devolucao">cadastro</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="emprestimo">ferramenta</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="usuarios">empréstimo</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="produtos">devolução</a></li>
+                </ul>
+  </div>
+
+  <!-- Conteúdo -->
+  <div class="content">
+    <h1>Organização de Estoque</h1>
+    <div class="estoque">
+      <h1>Estoque</h1>
+      <div class="cards">
+        <div class="card">Chave de fenda<br>Status: Indisponível</div>
+          <br>
+        <div class="card">Chave de fenda<br>Status: Disponível</div>
+        <br>
+        <div class="card">Chave de fenda<br>Status: Disponível</div>
+
+        <div class="card">Chave de fenda<br>Status: Disponível</div>
+        <br>
+        <div class="card">Chave de fenda<br>Status: Indisponível</div>
+          <br>
+
+        <div class="card">Chave de fenda<br>Status: Indisponível</div>
+      </div>
+    </div>
+  </div>
+<!--  <button class="fab" aria-label="Adicionar item" title="Adicionar">-->
+<!--    &lt;!&ndash; O "+" é desenhado com CSS (::before/::after) &ndash;&gt;-->
+<!--  </button>-->
+</body>
+</html>

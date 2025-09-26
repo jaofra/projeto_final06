@@ -1,0 +1,67 @@
+    /*body {*/
+    /*  margin: 0;*/
+    /*  font-family: Arial, sans-serif;*/
+    /*  display: flex;*/
+    /*  height: 100vh;*/
+    /*}*/
+
+    /*!* Menu lateral *!*/
+    /*.sidebar {*/
+    /*  width: 200px;*/
+    /*  background: #fff;*/
+    /*  border-right: 1px solid #ccc;*/
+    /*  padding: 20px;*/
+    /*}*/
+
+    /*.sidebar img {*/
+    /*  display: block;*/
+    /*  margin: 0 auto 20px;*/
+    /*  max-width: 100px;*/
+    /*}*/
+
+    /*.sidebar ul {*/
+    /*  list-style: none;*/
+    /*  padding: 0;*/
+    /*}*/
+
+    /*.sidebar ul li {*/
+    /*  margin: 15px 0;*/
+    /*  cursor: pointer;*/
+    /*}*/
+
+    /*!* Conteúdo *!*/
+    /*.content {*/
+    /*  flex: 1;*/
+    /*  padding: 20px;*/
+    /*  text-align: center;*/
+    /*}*/
+
+    /*.content h1 {*/
+    /*  margin-bottom: 20px;*/
+    /*}*/
+
+    /*.estoque {*/
+    /*  background: #3bb7b0;*/
+    /*  padding: 20px;*/
+    /*  border-radius: 10px;*/
+    /*}*/
+
+    /*.estoque h2 {*/
+    /*  color: black;*/
+    /*  margin-bottom: 20px;*/
+    /*}*/
+
+    /*.cards {*/
+    /*  display: grid;*/
+    /*  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));*/
+    /*  gap: 20px;*/
+    /*  justify-items: center;*/
+    /*}*/
+
+    /*.card {*/
+    /*  background: #ddd;*/
+    /*  padding: 15px;*/
+    /*  border-radius: 8px;*/
+    /*  width: 200px;*/
+    /*  text-align: left;*/
+    /*}*/

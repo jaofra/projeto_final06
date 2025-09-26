@@ -1,0 +1,725 @@
+/* styles.css */
+:root{
+  --teal: #58C7C3;    /* cor principal */
+  --muted: #1f2933;
+  --sidebar-w: 220px;
+  --header-h: 88px;
+}
+
+/* reset básico */
+*{box-sizing:border-box}
+html,body{height:100%;margin:0;font-family: "Inter", "Helvetica Neue", Arial, sans-serif;color:var(--muted);background:#fff}
+
+/* HEADER */
+.app-header{
+  height:var(--header-h);
+  background:white;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  position:sticky;
+  top:0;
+  z-index:50;
+  border-bottom:1px solid #e9ecef;
+}
+.app-title{ font-size:32px; font-weight:600; }
+
+/* Layout */
+.app-layout{ display:flex; min-height: calc(100vh - var(--header-h)); }
+
+/* SIDEBAR */
+.sidebar{
+  width:var(--sidebar-w);
+  min-width:var(--sidebar-w);
+  padding:28px 18px;
+}
+.sidebar-inner{ position:sticky; top:24px; }
+
+/* logo */
+.logo-sm{ border-radius:12px; display:block; margin:0 auto; }
+
+/* menu */
+.menu { margin-top:18px; }
+.menu-link{
+  display:inline-block;
+  padding:8px 0;
+  font-size:20px;
+  color:var(--muted);
+  text-decoration:none;
+}
+.menu-link:hover, .menu-link.active{
+  color:#0b1820;
+  text-decoration:underline;
+}
+
+/* MAIN AREA */
+.main-area{
+  background:var(--teal);
+  padding:40px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+/* content container: card branco dentro da area teal para legibilidade */
+.content-container{
+  width:100%;
+  max-width:1100px;
+}
+
+/* cartão branco que abriga o conteúdo */
+.page-card{
+  background:white;
+  border-radius:12px;
+  padding:28px;
+  box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+  color:var(--muted);
+}
+
+/* small responsive */
+@media (max-width: 900px){
+  :root{ --sidebar-w: 200px; }
+  .app-title{ font-size:26px; }
+}
+
+/* mobile: sidebar overlay */
+@media (max-width:767px){
+  .sidebar{
+    position:fixed;
+    left:-110%;
+    top:var(--header-h);
+    height:calc(100vh - var(--header-h));
+    background:white;
+    z-index:60;
+    transition:left .22s ease;
+    box-shadow: 6px 0 24px rgba(0,0,0,0.12);
+  }
+  .sidebar.open{ left:0; }
+  .main-area{ padding:20px; }
+  .app-title{ font-size:20px; }
+}
+
+/* tabela estoque example */
+.table-responsive { margin-top:12px; }
+/* ----- Reset e base ----- */
+* { box-sizing: border-box; }
+html,body { height: 100%; }
+body {
+  margin: 0;
+  font-family: "Arial", sans-serif;
+  color: #0b2540;
+  background: #ffffff;
+}
+
+/* ----- Topo (logo + título centralizado) ----- */
+.topbar{
+  display: flex;
+  align-items: center;
+  gap: 20px;
+  padding: 8px 18px;
+  border-bottom: 2px solid #0b2540;
+}
+
+.logo img {
+  width: 110px;          /* tamanho semelhante ao print */
+  height: auto;
+  display: block;
+}
+
+/* título grande centralizado com sublinhado (underline grosso) */
+.page-title {
+  margin: 0 auto;
+  font-size: 40px;
+  letter-spacing: 0.5px;
+  text-decoration: underline;
+  text-underline-offset: 6px;
+  text-decoration-thickness: 3px;
+  font-weight: 700;
+}
+
+/* ----- Layout principal ----- */
+/* layout em 3 colunas: espaço esquerdo (logo area), painel grande no centro/direita */
+.layout {
+  display: flex;
+  align-items: flex-start;
+  min-height: calc(100vh - 66px); /* menos topo */
+}
+
+/* espaço em branco à esquerda (como no print) */
+.left-space {
+  width: 18px; /* deixa uma pequena margem */
+}
+
+/* painel principal (área turquesa) */
+.panel {
+  flex: 1;
+  padding: 28px 36px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+/* cartão do formulário, com fundo turquesa e borda superior direita (visual do print) */
+.form-card {
+  width: 1040px;              /* largura grande parecida com o print */
+  min-height: 700px;
+  background: #45bdb7;        /* turquesa */
+  border: 2px solid rgba(0,0,0,0.25);
+  border-radius: 2px;
+  padding: 60px 80px;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.05) inset;
+}
+
+/* ----- Grid de campos (duas colunas) ----- */
+.form-grid{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 46px 80px; /* vertical gap, horizontal gap */
+}
+
+/* cada campo */
+.field{
+  position: relative;
+  margin-bottom: 18px;
+}
+
+/* inputs estilizados */
+.field input{
+  width: 100%;
+  padding: 18px 14px;
+  border-radius: 6px;
+  border: 1.6px solid rgba(0,0,0,0.18);
+  background: rgba(255,255,255,0.9);
+  font-size: 16px;
+  outline: none;
+  box-shadow: none;
+}
+
+/* rótulo estilo "caixinha branca" sobreposto no canto superior esquerdo do input */
+.field .floating{
+  position: absolute;
+  left: 12px;
+  top: -11px;
+  background: #ffffff;
+  padding: 2px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  box-shadow: 0 1px 0 rgba(0,0,0,0.06);
+  color: #333;
+  border: 1px solid rgba(0,0,0,0.12);
+}
+
+/* botão centralizado */
+.actions{
+  display: flex;
+  justify-content: center;
+  margin-top: 72px;
+}
+
+/* botão roxo arredondado */
+.btn-primary{
+  background: #6f45b2;         /* roxo parecido com o print */
+  color: #fff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 30px;
+  font-size: 16px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.18);
+}
+
+/* efeito hover */
+.btn-primary:hover{ transform: translateY(-3px); }
+
+/* ----- Responsividade simples ----- */
+@media (max-width: 1200px){
+  .form-card { width: 860px; padding: 44px; }
+  .page-title { font-size: 34px; }
+}
+
+@media (max-width: 900px){
+  .form-card { width: calc(100% - 48px); padding: 30px; }
+  .form-grid { grid-template-columns: 1fr; gap: 18px; }
+  .page-title { font-size: 28px; text-align: left; margin-left: 12px; }
+  .topbar { padding: 12px; }
+}
+/* reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: Arial, Helvetica, sans-serif; color: #071827; }
+
+/* topo com logo à esquerda e título centralizado */
+.topbar{
+  display: flex;
+  align-items: center;
+  padding: 12px 20px;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+  position: relative;
+}
+.topbar .logo{
+  width: 110px;
+  height: auto;
+  display: block;
+}
+
+/* título centralizado visualmente */
+.title{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+/* layout principal: sidebar + painel */
+.page{
+  display: flex;
+  min-height: calc(100vh - 62px); /* subtrai altura aproximada do topbar */
+}
+
+/* barra lateral */
+.sidebar{
+  width: 140px;              /* largura similar à imagem */
+  background: #fff;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  padding-top: 24px;
+  display: flex;
+  align-items: flex-start;
+}
+.sidebar ul{
+  list-style: none;
+  width: 100%;
+  padding-left: 18px;
+}
+.sidebar li{
+  font-size: 22px;
+  margin: 18px 0;
+  cursor: default;
+}
+
+/* painel principal (área turquesa) */
+.main-panel{
+  flex: 1;
+  padding: 20px 32px;
+  display: flex;
+  justify-content: center;
+}
+.panel{
+  width: calc(100% - 120px);
+  max-width: 1100px;
+  background: #45bdb7; /* turquesa */
+  padding: 48px 80px;
+  border: 2px solid rgba(0,0,0,0.08);
+  border-radius: 2px;
+  min-height: 560px;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.02) inset;
+}
+
+/* título do formulário (Cadastro) */
+.panel h2{
+  text-align: center;
+  font-size: 34px;
+  margin-bottom: 36px;
+  color: #071827;
+}
+
+/* layout do formulário — colunas (neste design, usamos apenas uma coluna de campos alinhada à esquerda) */
+.form{
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+}
+
+/* coluna de campos com largura fixa relativa ao painel */
+.form-column{
+  width: 420px;
+}
+
+/* campo com label flutuante estilo "caixinha" */
+.field{
+  position: relative;
+  margin-bottom: 28px;
+}
+
+/* inputs/textarea */
+.field input,
+.field textarea{
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 6px;
+  border: 1.6px solid rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.92);
+  font-size: 15px;
+  resize: vertical;
+}
+
+/* rótulo sobreposto no canto superior esquerdo do input */
+.floating{
+  position: absolute;
+  left: 12px;
+  top: -11px;
+  background: #ffffff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  color: #222;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+
+/* botão centralizado */
+.actions{
+  display: flex;
+  justify-content: center;
+  margin-top: 36px;
+}
+
+/* botão roxo arredondado */
+.btn{
+  background: #6f45b2;
+  color: #fff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 28px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+}
+.btn:hover{ transform: translateY(-3px); }
+
+/* responsividade básica */
+@media (max-width: 1000px){
+  .panel{ padding: 36px; }
+  .form-column{ width: 360px; }
+  .title{ font-size: 28px; left: 50%; transform: translateX(-50%); }
+}
+
+@media (max-width: 760px){
+  /* empilha sidebar e painel em telas pequenas */
+  .page{ flex-direction: column; }
+  .sidebar{ width: 100%; order: 1; padding-left: 20px; padding-bottom: 12px; }
+  .main-panel{ order: 2; padding: 12px; }
+  .panel{ width: 100%; padding: 28px; }
+  .form-column{ width: 100%; }
+  .title{ position: static; transform: none; text-align: center; margin-left: 0; }
+}
+/* reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html,body { height: 100%; font-family: Arial, Helvetica, sans-serif; color: #071827; }
+
+/* Topbar com logo à esquerda e título centralizado */
+.topbar{
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.logo{
+  width: 110px;
+  height: auto;
+  display: block;
+}
+
+/* título centralizado no topo */
+.site-title{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+/* área principal: sidebar + main */
+.page{
+  display: flex;
+  min-height: calc(100vh - 66px); /* desconta o topbar */
+}
+
+/* sidebar lateral (menu) */
+.sidebar{
+  width: 140px;
+  background: #fff;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  padding-top: 22px;
+}
+.sidebar ul{
+  list-style: none;
+  padding-left: 18px;
+}
+.sidebar li{
+  font-size: 22px;
+  margin: 18px 0;
+}
+
+/* área principal (painel turquesa) */
+.main-area{
+  flex: 1;
+  padding: 20px 36px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.panel{
+  width: calc(100% - 120px);
+  max-width: 1100px;
+  background: #45bdb7; /* turquesa */
+  padding: 46px 80px;
+  border: 2px solid rgba(0,0,0,0.08);
+  min-height: 520px;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.02) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* título do painel */
+.panel h2{
+  font-size: 36px;
+  margin: 6px 0 34px 0;
+  color: #071827;
+  text-align: center;
+}
+
+/* container dos campos (alinhados verticalmente e deslocados para a esquerda no painel, como no exemplo) */
+.fields{
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* cada campo com label flutuante */
+.field{
+  position: relative;
+  width: 100%;
+}
+
+/* inputs */
+.field input{
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 6px;
+  border: 1.6px solid rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.92);
+  font-size: 15px;
+}
+
+/* rótulo tipo caixinha sobreposto */
+.floating{
+  position: absolute;
+  left: 8px;
+  top: -10px;
+  background: #fff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+
+/* ações - botão centralizado no painel */
+.actions{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+/* botão roxo arredondado */
+.btn-primary{
+  background: #6f45b2;
+  color: #fff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 28px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+}
+.btn-primary:hover{ transform: translateY(-3px); }
+
+/* responsividade básica */
+@media (max-width: 1000px){
+  .site-title{ font-size: 28px; }
+  .panel{ padding: 32px; }
+  .fields{ width: 360px; }
+}
+
+@media (max-width: 760px){
+  .page{ flex-direction: column; }
+  .sidebar{ width: 100%; border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); padding-left: 18px; }
+  .main-area{ padding: 12px; }
+  .panel{ width: 100%; padding: 20px; }
+  .site-title{ position: static; transform: none; text-align: center; margin-bottom: 8px; }
+  .fields{ width: 100%; }
+}
+/* reset simples */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; font-family: Arial, Helvetica, sans-serif; color: #071827; }
+
+/* Topbar com logo à esquerda e título centralizado */
+.topbar{
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding: 12px 18px;
+  background: #fff;
+  border-bottom: 1px solid rgba(0,0,0,0.06);
+}
+.logo{
+  width: 110px;
+  height: auto;
+  display: block;
+}
+
+/* título centralizado no topo */
+.site-title{
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  font-size: 32px;
+  font-weight: 500;
+}
+
+/* área principal: sidebar + main */
+.page{
+  display: flex;
+  min-height: calc(100vh - 66px); /* desconta o topbar */
+}
+
+/* sidebar lateral (menu) */
+.sidebar{
+  width: 140px;
+  background: #fff;
+  border-right: 1px solid rgba(0,0,0,0.06);
+  padding-top: 22px;
+}
+.sidebar ul{
+  list-style: none;
+  padding-left: 18px;
+}
+.sidebar li{
+  font-size: 22px;
+  margin: 18px 0;
+}
+.sidebar li.active { font-weight: 700; }
+
+/* área principal (painel turquesa) */
+.main-area{
+  flex: 1;
+  padding: 20px 36px;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+}
+
+.panel{
+  width: calc(100% - 120px);
+  max-width: 1100px;
+  background: #45bdb7; /* turquesa */
+  padding: 46px 80px;
+  border: 2px solid rgba(0,0,0,0.08);
+  min-height: 520px;
+  box-shadow: 0 0 0 2px rgba(0,0,0,0.02) inset;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* título do painel */
+.panel h2{
+  font-size: 36px;
+  margin: 6px 0 34px 0;
+  color: #071827;
+  text-align: center;
+}
+
+/* container dos campos (alinhados verticalmente e deslocados para a esquerda no painel, como no exemplo) */
+.fields{
+  width: 420px;
+  display: flex;
+  flex-direction: column;
+  gap: 28px;
+  align-items: flex-start;
+}
+
+/* cada campo com label flutuante */
+.field{
+  position: relative;
+  width: 100%;
+}
+
+/* inputs */
+.field input{
+  width: 100%;
+  padding: 14px 12px;
+  border-radius: 6px;
+  border: 1.6px solid rgba(0,0,0,0.2);
+  background: rgba(255,255,255,0.92);
+  font-size: 15px;
+}
+
+/* rótulo tipo caixinha sobreposto */
+.floating{
+  position: absolute;
+  left: 8px;
+  top: -10px;
+  background: #fff;
+  padding: 3px 8px;
+  border-radius: 6px;
+  font-size: 13px;
+  border: 1px solid rgba(0,0,0,0.08);
+  box-shadow: 0 1px 0 rgba(0,0,0,0.04);
+}
+
+/* ações - botão centralizado no painel */
+.actions{
+  width: 100%;
+  display: flex;
+  justify-content: center;
+  margin-top: 48px;
+}
+
+/* botão roxo arredondado */
+.btn-primary{
+  background: #6f45b2;
+  color: #fff;
+  border: none;
+  padding: 12px 36px;
+  border-radius: 28px;
+  font-size: 15px;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(0,0,0,0.16);
+}
+.btn-primary:hover{ transform: translateY(-3px); }
+
+/* responsividade básica */
+@media (max-width: 1000px){
+  .site-title{ font-size: 28px; }
+  .panel{ padding: 32px; }
+  .fields{ width: 360px; }
+}
+
+@media (max-width: 760px){
+  .page{ flex-direction: column; }
+  .sidebar{ width: 100%; border-right: none; border-bottom: 1px solid rgba(0,0,0,0.06); padding-left: 18px; }
+  .main-area{ padding: 12px; }
+  .panel{ width: 100%; padding: 20px; }
+  .site-title{ position: static; transform: none; text-align: center; margin-bottom: 8px; }
+  .fields{ width: 100%; }
+}
+.login_body {
+    height: 90vh;
+    background-color: #58c7c3;
+    background-image: url("rabbit_enhanced_512px.png");
+    color: white;
+}
+
+.btn_login {
+    color: black;
+    background-color: white;
+}
+

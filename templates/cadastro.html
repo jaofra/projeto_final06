@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Cadastro de Usuario</title>
+
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="topbar">
+    <div class="logo">
+      <!-- troque o href se necessário -->
+      <img src="rabbit_enhanced_512px.png" alt="Logo BJV Tech" />
+    </div>
+
+    <h1 class="page-title">Cadastro de Usuario</h1>
+  </header>
+
+  <main class="layout">
+
+      <nav class="menu" aria-label="Navegação principal">
+                <nav class="menu" aria-label="Navegação principal">
+                <ul class="list-unstyled m-0">
+                    <li><a href="{{url_for('index')}}" class="menu-link" data-page="home">Menu</a></li>
+                    <br>
+                    <li><a href="{{url_for('organizacao')}}" class="menu-link" data-page="estoque">Estoque</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="devolucao">cadastro</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="emprestimo">ferramenta</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="usuarios">empréstimo</a></li>
+                    <br>
+                    <li><a href="#" class="menu-link" data-page="produtos">devolução</a></li>
+                </ul>
+            </nav>
+            </nav>
+    <aside class="left-space"></aside>
+
+    <section class="panel">
+      <form class="form-card" autocomplete="off" novalidate>
+        <div class="form-grid">
+          <div class="field">
+            <label class="floating">Nome do Usuario</label>
+            <input type="text" name="nome" placeholder="" />
+          </div>
+
+          <div class="field">
+            <label class="floating">Email</label>
+            <input type="email" name="email" placeholder="" />
+          </div>
+
+          <div class="field">
+            <label class="floating">CPF</label>
+            <input type="text" name="cpf" placeholder="" />
+          </div>
+
+          <div class="field">
+            <label class="floating">Senha</label>
+            <input type="password" name="senha" placeholder="" />
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn-primary">Cadastrar</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+</body>
+</html>
